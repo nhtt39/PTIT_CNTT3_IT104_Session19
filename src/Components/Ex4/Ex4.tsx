@@ -17,9 +17,9 @@ export default function RegisterForm() {
   const validate = (n: string, e: string): Errors => {
     const next: Errors = {};
     if (!n.trim()) next.name = "Trường này là bắt buộc";
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
+    const email1 = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
     if (!e.trim()) next.email = "Trường này là bắt buộc";
-    else if (!emailOk) next.email = "Email không hợp lệ";
+    else if (!email1) next.email = "Email không hợp lệ";
     return next;
   };
 
@@ -41,43 +41,19 @@ export default function RegisterForm() {
     setErrors(next);
     setTouched({ name: true, email: true });
     if (Object.keys(next).length === 0) {
-      alert(`Gửi thành công!\nName: ${name}\nEmail: ${email}`);
+      alert(`gửi thành công!\nName: ${name}\nEmail: ${email}`);
 
     }
   };
 
-  const inputStyle: React.CSSProperties = {
-    width: "100%",
-    padding: "10px 3px",
-    borderRadius: 8,
-    border: "1px solid #333",
-    background: "#2b2b2b",
-    color: "#fff",
-    outline: "none",
-  };
-  const errorStyle: React.CSSProperties = {
-    color: "#ff9a00",
-    marginTop: 6,
-    fontSize: 14,
-  };
 
   return (
-    <div
-      style={{
-        maxWidth: 420,
-        margin: "24px auto",
-        padding:26,
-        borderRadius: 16,
-        background: "#3b3c3eff",
-        fontFamily: "system-ui, sans-serif",
-      }}
-    >
-      <h2 style={{ marginTop: 0 }}>📝 Đăng ký thông tin</h2>
+    <div>
+      <h2> Đăng ký thông tin</h2>
 
       <form onSubmit={handleSubmit} noValidate>
-        {/* Họ tên */}
-        <div style={{ marginBottom: 18 }}>
-          <label htmlFor="name" style={{ display: "block", marginBottom: 8 }}>
+        <div>
+          <label htmlFor="name">
             Họ tên
           </label>
           <input
@@ -85,17 +61,15 @@ export default function RegisterForm() {
             value={name}
             onChange={(e) => handleNameChange(e.target.value)}
             onBlur={() => handleBlur("name")}
-            placeholder="Nhập họ tên..."
-            style={inputStyle}
+            placeholder="Nhập họ tên"
           />
           {touched.name && errors.name && (
-            <div style={errorStyle}>⚠ {errors.name}</div>
+            <div> {errors.name}</div>
           )}
         </div>
 
-        {/* Email */}
-        <div style={{ marginBottom: 18 }}>
-          <label htmlFor="email" style={{ display: "block", marginBottom: 8 }}>
+        <div>
+          <label htmlFor="email">
             Email
           </label>
           <input
@@ -104,16 +78,15 @@ export default function RegisterForm() {
             onChange={(e) => handleEmailChange(e.target.value)}
             onBlur={() => handleBlur("email")}
             placeholder="example@gmail.com"
-            style={inputStyle}
             inputMode="email"
           />
           {touched.email && errors.email && (
-            <div style={errorStyle}>⚠ {errors.email}</div>
+            <div> {errors.email}</div>
           )}
         </div>
 
         <button type="submit">
-          Gửi
+          gửi
         </button>
       </form>
     </div>

@@ -30,7 +30,7 @@ function LanguageSwitcher() {
   const { language, setLanguage } = useLanguage();
   return (
     <div>
-      🌐 {dict[language].currentLang}:{" "}
+      {dict[language].currentLang}:{" "}
       <select
         value={language}
         onChange={(e) => setLanguage(e.target.value as Lang)}

@@ -1,31 +1,26 @@
 import React, { useState } from "react";
 
-const QUOTES = [
+const quotes = [
   "Học, học nữa, học mãi.",
-  "Có em là có tất cả.",
-  "Tương tư khiến ta ngủ ngon hơn.",
-  "Kiên trì sẽ dẫn đến thành công.",
-  "Nhớ người yêu cũ."
+  "Thất bại là mẹ thành công",
+  "Không gì là không thể.",
+  "Kiến tha lâu đầy tổ.",
+  "Muốn đi nhanh hãy đi một mình, muốn đi xa hãy đi cùng nhau."
 ];
 
 export default function Ex5() {
-  const [quote, setQuote] = useState<string>(QUOTES[0]);
+  const [quote, setQuote] = useState<string>(quotes[0]);
 
   const handleNewQuote = () => {
-    const randomIndex = Math.floor(Math.random() * QUOTES.length);
-    setQuote(QUOTES[randomIndex]);
+    const randomIndex =Math.floor(Math.random() * quotes.length);
+    setQuote(quotes[randomIndex]);
   };
 
   return (
     <div>
-      <h3>🧠 Câu nói truyền cảm hứng hôm nay:</h3>
-      <blockquote>
-        "{quote}"
-      </blockquote>
-
-      <button onClick={handleNewQuote}>
-        Lấy câu nói mới
-      </button>
+      <h3> câu nói truyền cảm hứng hôm nay:</h3>
+      <blockquote> "{quote}" </blockquote>
+      <button onClick={handleNewQuote}> lấy câu nói mới </button>
     </div>
   );
 }

@@ -15,7 +15,7 @@ export default function Ex6() {
 
   return (
     <div>
-      <h2>⌨️ Phím bạn vừa nhấn:</h2>
+      <h2> phím bạn vừa nhấn:</h2>
       <div>
         {lastKey ? `[ ${lastKey.toUpperCase()} ]` : "Chưa có phím nào"}
       </div>

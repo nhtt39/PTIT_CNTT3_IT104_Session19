@@ -45,7 +45,7 @@ export default function Ex4() {
       const u = username.trim();
       const p = password.trim();
 
-      if (u === "admin" && p === "123456") {
+      if (u === "nhtt" && p === "123456") {
         dispatch({ type: "SUCCESS" });
       } else {
         dispatch({ type: "ERROR", payload: "Tên đăng nhập hoặc mật khẩu sai." });
@@ -53,35 +53,18 @@ export default function Ex4() {
     }, 1200);
   };
 
-  const box: React.CSSProperties = {
-    maxWidth: 380,
-    margin: "28px auto",
-    padding: 24,
-    borderRadius: 14,
-    background: "#f6f7f9",
-    fontFamily: "system-ui, sans-serif",
-  };
-  const input: React.CSSProperties = {
-    width: "100%",
-    padding: "10px 3px",
-    borderRadius: 8,
-    border: "1px solid #333",
-    background: "#2b2b2b",
-    color: "#ffffffff",
-    outline: "none",
-  };
+
 
   return (
     <div>
-      <h2>👤 Đăng nhập</h2>
+      <h2> Đăng nhập</h2>
 
       <form onSubmit={handleSubmit}>
         <label>
           Tên người dùng
         </label>
         <input
-          style={input}
-          placeholder="Nhập tên..."
+          placeholder="Nhập tên"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           disabled={state.loading}
@@ -91,8 +74,7 @@ export default function Ex4() {
           Mật khẩu
         </label>
         <input
-          style={input}
-          placeholder="Nhập mật khẩu..."
+          placeholder="Nhập mật khẩu"
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -103,12 +85,12 @@ export default function Ex4() {
           type="submit"
           disabled={state.loading}
         >
-          {state.loading ? "Đang đăng nhập..." : "Đăng nhập"}
+          {state.loading ? "Đang đăng nhập" : "Đăng nhập"}
         </button>
       </form>
 
       <div>
-        {state.loading && <span>⏳ Đang đăng nhập...</span>}
+        {state.loading && <span>Đang đăng nhập</span>}
         {state.success && (
           <span>
              Đăng nhập thành công!

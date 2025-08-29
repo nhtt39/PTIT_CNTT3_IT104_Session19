@@ -3,8 +3,10 @@ import React, { useRef, useState } from "react";
 export default function Ex3() {
   const [value, setValue] = useState("");
   const renderCount = useRef(0);
-  renderCount.current += 1;
-
+  const handleChange=(e:any)=>{
+    renderCount.current += 1;
+    setValue(e.target.value)
+  }
   return (
     <div>
       <h2> Component Render Counter</h2>
@@ -13,12 +15,12 @@ export default function Ex3() {
         Input:
         <input
           value={value}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={handleChange}
           placeholder="Nhập vào đây"
         />
       </label>
 
-      <p>Component đã render: <b>{renderCount.current}</b> lần</p>
+      <p>components đã render: {renderCount.current} lần</p>
     </div>
   );
 }
